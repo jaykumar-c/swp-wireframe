@@ -493,6 +493,13 @@ textarea.inp{min-height:110px;resize:vertical;font-family:var(--f-body)}
 .dlg .df{display:flex;gap:10px;justify-content:flex-end}
 .dlg .df button{border-radius:10px;padding:10px 16px;font:600 14px 'Roboto',sans-serif;border:1px solid var(--line-strong);background:none;color:var(--text)}
 .dlg .df .yes{background:#F44336;border-color:#F44336;color:#fff}
+.dlg .df .ok{background:#1677FF;border-color:#1677FF;color:#fff}
+.capn{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0}
+.capn .n{min-width:52px;font:700 26px 'Roboto',sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.capn .rb,.capn .pl{height:38px;min-width:38px;border-radius:10px;border:1px solid var(--line-strong);background:none;color:var(--text);font:600 15px 'Roboto',sans-serif}
+.capn .rb[disabled]{opacity:.35}
+.wpos{width:26px;height:26px;border-radius:50%;background:var(--warn-soft);color:var(--warn);display:grid;place-items:center;font:700 12px 'Roboto',sans-serif;flex:none}
+.waitb{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--warn-soft);color:var(--warn);font-weight:600}
 .dlg textarea{background:none;border:1px solid var(--line-strong);border-radius:10px;padding:10px;color:var(--text);font:400 14px 'Roboto',sans-serif;min-height:70px;resize:vertical;width:100%}
 .chk{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line-strong);display:grid;place-items:center;flex:none}
 .chk.on{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -737,6 +744,9 @@ textarea.inp{min-height:110px;resize:vertical;font-family:var(--f-body)}
           <button data-act="ph" data-arg="light" aria-pressed="false">Light</button>
         </span>
       </div>
+      <label class="ctrl" for="scenSel">Try a flow
+        <select id="scenSel"></select>
+      </label>
       <button class="chipbtn" data-act="reset">Reset Data</button>
     </div>
   </header>
@@ -836,6 +846,14 @@ function seed(){
    lisa:{id:'lisa',name:'Lisa Smit',city:'Utrecht',color:'#CA8A04',interests:['Yoga','Race / Mountain Bike Cycling'],blocked:[]},
    emma:{id:'emma',name:'Emma Vos',city:'Amstelveen',color:'#8B5CF6',interests:['Badminton','Tennis'],blocked:[]},
    noah:{id:'noah',name:'Noah Jansen',city:'Rotterdam',color:'#EA580C',interests:['Volleyball'],blocked:[]},
+   mila:{id:'mila',name:'Mila de Boer',city:'Amsterdam',color:'#0D9488',interests:['Hockey'],blocked:[]},
+   jesse:{id:'jesse',name:'Jesse Mulder',city:'Haarlem',color:'#9333EA',interests:['Hockey'],blocked:[]},
+   fenna:{id:'fenna',name:'Fenna Peters',city:'Amsterdam',color:'#E11D48',interests:['Hockey'],blocked:[]},
+   ruben:{id:'ruben',name:'Ruben Hendriks',city:'Amstelveen',color:'#0891B2',interests:['Hockey'],blocked:[]},
+   sem:{id:'sem',name:'Sem Dekker',city:'Amsterdam',color:'#65A30D',interests:['Hockey'],blocked:[]},
+   julia:{id:'julia',name:'Julia Brouwer',city:'Diemen',color:'#C2410C',interests:['Hockey'],blocked:[]},
+   lars:{id:'lars',name:'Lars Willems',city:'Amsterdam',color:'#4F46E5',interests:['Hockey'],blocked:[]},
+   eva:{id:'eva',name:'Eva Kok',city:'Zaandam',color:'#BE185D',interests:['Hockey'],blocked:[]},
   },
   events:[
    ev({id:'e1',title:'Padel Friday Night',sport:'Padel',level:'Intermediate',host:'sara',venue:'Padel Club Amstel',city:'Amsterdam',address:'Jan Wilsweg 6, 1097 BN Amsterdam',dist:4,radius:15,start:at(4,19),end:at(4,20,30),cost:12.5,noLimit:false,limit:4,joined:['sara','tom'],joinMode:'direct',window:24,desc:'Doubles game, Balls provided'}),
@@ -845,13 +863,14 @@ function seed(){
    ev({id:'e5',title:'Beach Volleyball Rotterdam',sport:'Volleyball',level:'Open to all',host:'noah',venue:'Sportpark Varkenoord',city:'Rotterdam',address:'Olympiaweg 50, 3077 AL Rotterdam',dist:72,radius:50,start:at(7,20),end:at(7,21),cost:6,noLimit:false,limit:10,joined:['noah'],joinMode:'direct',window:24}),
    ev({id:'e6',title:'Cricket Wednesday',sport:'Cricket',level:'Open to all',host:'daan',venue:'VRA Cricket Ground',city:'Amstelveen',address:'Nieuwe Kalfjeslaan 21, 1182 AA Amstelveen',dist:6,radius:15,start:at(3,10),end:at(3,12),cost:4,noLimit:false,limit:8,joined:['daan','sara','tom'],joinMode:'direct',window:24,leaveCount:{tom:4},desc:'Wicket keepers, Fielders'}),
    ev({id:'e7',title:'Badminton Doubles',sport:'Badminton',level:'Beginner',host:'emma',venue:'Sporthal Amstelveen',city:'Amstelveen',address:'Sportlaan 25, 1185 TB Amstelveen',dist:9,radius:15,start:at(5,11),end:at(5,12,30),cost:5,noLimit:false,limit:6,joined:['emma','lisa'],joinMode:'direct',window:24}),
+   ev({id:'e9',title:'Hockey Thursday Night',sport:'Hockey',level:'Intermediate',host:'daan',venue:'Wagener Stadion',city:'Amstelveen',address:'Nieuwe Kalfjeslaan 19, 1182 AA Amstelveen',dist:5,radius:15,start:at(4,20),end:at(4,21,30),cost:6,noLimit:false,limit:10,joined:['daan','sara','tom','lisa','mila','jesse','fenna','ruben','sem','julia'],waiting:['emma','lars','eva'],capPushAt:T0-30*60000,joinMode:'direct',window:24,desc:'Mixed teams, Sticks to borrow'}),
    ev({id:'e8',title:'Heuvelrug Bike Ride',sport:'Race / Mountain Bike Cycling',level:'Open to all',host:'lisa',venue:'Station Driebergen-Zeist',city:'Driebergen',address:'Stationsweg 1, 3971 AA Driebergen',dist:55,radius:100,start:at(12,9),end:at(12,15),cost:null,noLimit:true,joined:['lisa'],joinMode:'approval',window:48,desc:'Distance (km), Mountain bike, Coffee stop'}),
   ],
   bookings:[{id:'b1',owner:'daan',title:'Court 3 · Padel Club Amstel',sport:'Padel',start:at(4,18),end:at(4,19),venue:'Padel Club Amstel',city:'Amsterdam'}],
-  notes:[], mails:[], draft:null, edit:null, menu:false,
+  notes:[{to:'daan',text:'13 players want to join Hockey Thursday Night, only 10 spots.',eventId:'e9',at:T0-30*60000,read:false,cap:true}], mails:[], draft:null, edit:null, menu:false,
  };
 }
-function ev(o){return Object.assign({kind:'event',loc:'onsite',venue:'',city:'',address:'',link:'',photos:1,pending:[],rejected:[],invited:[],leaveCount:{},leaveReasons:[],askLeaveReason:true,status:'open',cancelReason:'',desc:''},o)}
+function ev(o){return Object.assign({kind:'event',loc:'onsite',venue:'',city:'',address:'',link:'',photos:1,pending:[],rejected:[],invited:[],waiting:[],fullRemoved:[],capAskAt:null,capPushAt:null,race:null,leaveCount:{},leaveReasons:[],askLeaveReason:true,status:'open',cancelReason:'',desc:''},o)}
 
 let S=seed();
 const me=()=>S.users[S.viewer];
@@ -866,6 +885,19 @@ const insideWindow=e=>S.now>=e.start-e.window*H;
 const visibleFor=(e,uid)=>e.loc==='online'||e.dist<=e.radius;
 const isOpen=e=>e.status==='open'&&!ended(e);
 const spotsText=e=>e.noLimit?`Open to all · ${e.joined.length} joined`:(isFull(e)?`Full · ${e.limit} of ${e.limit}`:`${e.joined.length} of ${e.limit} spots taken`);
+const demand=e=>e.joined.length+e.pending.length+e.waiting.length;
+const capDue=(t)=>t==null||S.now-t>=2*H; // popup and push: max once every 2 hours (SWP-4340)
+function capPush(e){if(e.noLimit||!e.waiting.length||!capDue(e.capPushAt))return;e.capPushAt=S.now;notify(e.host,`${demand(e)} players want to join ${e.title}, only ${e.limit} spots.`,e.id)}
+function capCheck(id){const e=E(id);if(!e||e.host!==S.viewer||e.noLimit||!e.waiting.length||e.status!=='open'||started(e)||!capDue(e.capAskAt))return;e.capAskAt=S.now;S.sheet={type:'cap',eventId:id,stage:'ask'}}
+function toWaiting(e,uid,msg){e.waiting.push(uid);e.invited=e.invited.filter(x=>x!==uid);e.fullRemoved=e.fullRemoved.filter(x=>x!==uid);capPush(e);toast(msg||'Event full – you are on the waiting list.')}
+/* A spot opens or the host adds spots: waiting players move up in request order (SWP-4340). */
+function promote(e){let n=0;
+ while(e.waiting.length&&!e.noLimit&&(e.joinMode==='approval'?e.joined.length+e.pending.length<e.limit:e.joined.length<e.limit)){
+  const u=e.waiting.shift();n++;
+  if(e.joinMode==='approval'){e.pending.push(u);notify(u,`A spot opened in ${e.title}. Your request went to the host.`,e.id)}
+  else{e.joined.push(u);notify(u,`A spot opened. You joined ${e.title}.`,e.id)}}
+ if(e.noLimit&&e.waiting.length){e.waiting.splice(0).forEach(u=>{if(e.joinMode==='approval')e.pending.push(u);else e.joined.push(u);n++;notify(u,`You joined ${e.title}.`,e.id)})}
+ return n}
 const place=e=>e.loc==='online'?'Online':[e.venue,e.city].filter(Boolean).join(', ');
 
 function notify(to,text,eventId){S.notes.unshift({to,text,eventId,at:S.now,read:false})}
@@ -884,7 +916,8 @@ function actionFor(e,uid){
  if(e.joined.includes(uid))return {t:'Joined',cls:'p-ok',dis:true};
  if(e.pending.includes(uid))return {t:'Request Pending',cls:'p-warn',dis:true};
  if(e.rejected.includes(uid))return {t:'Not Accepted',cls:'p-bad',dis:true};
- if(e.invited.includes(uid))return {t:'Join (Invited)',btn:true};
+ if(e.waiting.includes(uid))return {t:'On Waiting List',cls:'p-warn',dis:true};
+ if(e.invited.includes(uid))return {t:isFull(e)?'Join Waiting List':'Join (Invited)',btn:true};
  if(isFull(e))return {t:'Event Full',cls:'p-bad',dis:true};
  const needsApproval=e.joinMode==='approval'||(e.leaveCount[uid]||0)>=LEAVE_LIMIT;
  return {t:needsApproval?'Request to Join':'Join',btn:true};
@@ -902,6 +935,7 @@ function statusPill(e,uid){
  if(ended(e))return '<span class="spill s-cx">Ended</span>';
  if(started(e))return '<span class="spill s-up">Ongoing</span>';
  if(e.pending.includes(uid))return '<span class="spill s-pend">Request Pending</span>';
+ if(e.waiting.includes(uid))return '<span class="spill s-pend">Waiting List</span>';
  if(isFull(e))return '<span class="spill s-full">Full</span>';
  return '<span class="spill s-up">Upcoming</span>';
 }
@@ -1200,22 +1234,27 @@ function vDetail(){
  const uid=S.viewer, host=e.host===uid, a=actionFor(e,uid);
  const showReasons=host&&e.askLeaveReason&&e.leaveReasons.length;
  const left=e.noLimit?null:Math.max(e.limit-e.joined.length,0);
- const leftTxt=e.noLimit?`${e.joined.length} joined`:(left?`${left} spot${left>1?'s':''} left`:'Event full');
+ const leftTxt=e.noLimit?`${e.joined.length} joined`:(left?`${left} spot${left>1?'s':''} left`:(e.waiting.length?`Event full · ${e.waiting.length} waiting`:'Event full'));
+ const wpos=e.waiting.indexOf(uid)+1;
  let btn='',sub=host?`You can cancel up to ${e.window} hours before`:'';
  if(e.status==='cancelled'){btn='';sub='This event is cancelled'}
  else if(ended(e)){btn='<button class="cta out" disabled>Event Ended</button>'}
  else if(host){const blocked=insideWindow(e)||started(e);btn=`<button class="cta red" data-act="cancelsheet" ${blocked?'disabled':''}>Cancel Event</button>`;if(blocked)sub=started(e)?'The event has started':`Cancel closed: less than ${e.window} hours to start`}
  else if(started(e)){btn=e.joined.includes(uid)?`<button class="cta green" disabled>${ic('check','sm')} Joined</button>`:'<button class="cta out" disabled>Event Started</button>'}
  else if(e.joined.includes(uid)){btn=`<button class="cta red" data-act="leavesheet">${ic('leave','sm')} Leave Event</button>`}
+ else if(wpos){btn='<button class="cta out" data-act="cancelwait" data-arg="'+e.id+'">Cancel My Request</button>';sub='Event full – you are on the waiting list'}
  else if(e.pending.includes(uid)){btn='<button class="cta out" data-act="cancelreq" data-arg="'+e.id+'">Cancel My Request</button>';sub='Waiting for the host'}
  else if(a.btn){btn=`<button class="cta" data-act="join" data-arg="${e.id}">${a.t}</button>`}
- else if(isFull(e)){btn='<button class="cta out" disabled>Event Full</button>'} // live bug: no button at all
+ else if(isFull(e)){btn='<button class="cta out" disabled>Event Full</button>';if(e.fullRemoved.includes(uid))sub='This event is full'} // live bug: no button at all
  else if(e.rejected.includes(uid)){btn='<button class="cta out" disabled>Not Accepted</button>'}
- const warnSub=/closed|started|Waiting/.test(sub);
+ const warnSub=/closed|started|Waiting|waiting|full/.test(sub);
  const bottom=e.status==='cancelled'?'':`<div class="dbar"><div class="lt"><b>${leftTxt}</b><span class="${warnSub?'warn':''}">${esc(sub)}</span></div>${btn}</div>`;
  const reqs=host&&e.pending.length?`<div class="dcard"><div class="dsec">Join Requests <span class="ypill">${e.pending.length}</span></div>${e.pending.map(p=>`<div class="prow">${avatar(p)}<span class="nm"><b>${esc(U(p).name)}</b>${(e.leaveCount[p]||0)>=LEAVE_LIMIT?`<span style="color:var(--warn)">Left this event ${e.leaveCount[p]} times</span>`:`<span>${esc(U(p).city)}</span>`}</span><button class="btn btn-n sm" data-act="reject" data-arg="${p}">Reject</button><button class="btn btn-p sm" data-act="approve" data-arg="${p}">Approve</button></div>`).join('')}</div>`:'';
+ const wlist=host&&e.waiting.length&&e.status==='open'&&!started(e)?`<div class="dcard"><div class="dsec">Waiting List <span class="ypill">${e.waiting.length}</span></div><div class="small muted">${demand(e)} players want to join. You have ${e.limit} spots.</div>${e.waiting.map((p,i)=>`<div class="prow"><span class="wpos">${i+1}</span>${avatar(p)}<span class="nm"><b>${esc(U(p).name)}</b><span>${esc(U(p).city)}</span></span><span class="waitb">Waiting</span></div>`).join('')}<button class="btn btn-p" style="margin-top:6px" data-act="capopen" data-arg="${e.id}">Increase Capacity</button></div>`:'';
  const banner=e.status==='cancelled'?`<div class="banner b-bad">${ic('warn','sm')}<span><b>The host cancelled this event.</b><br>Reason: ${esc(e.cancelReason)}</span></div>`
-  :(!host&&e.invited.includes(uid)?`<div class="banner b-info">${ic('mail','sm')}<span>${esc(U(e.host).name)} invited you. Tap Join to take your spot.</span></div>`:'')
+  :(!host&&e.invited.includes(uid)?`<div class="banner b-info">${ic('mail','sm')}<span>${esc(U(e.host).name)} invited you. ${isFull(e)?'The event is full. Tap Join Waiting List to get the next open spot.':'Tap Join to take your spot.'}</span></div>`:'')
+  +(!host&&wpos?`<div class="banner b-warn">${ic('info','sm')}<span><b>Event full – you are on the waiting list.</b><br>You are number ${wpos}. You get in when a spot opens or the host adds spots.</span></div>`:'')
+  +(!host&&!wpos&&e.fullRemoved.includes(uid)&&isFull(e)?`<div class="banner b-bad">${ic('x','sm')}<span><b>This event is full.</b><br>The host kept the player limit. You can join if a spot opens.</span></div>`:'')
   +(!host&&e.rejected.includes(uid)?`<div class="banner b-bad">${ic('x','sm')}<span>The host did not accept your request. You cannot ask again for this event.</span></div>`:'')
   +(!host&&!e.joined.includes(uid)&&(e.leaveCount[uid]||0)>=LEAVE_LIMIT&&!e.rejected.includes(uid)&&!e.invited.includes(uid)?`<div class="banner b-warn">${ic('info','sm')}<span>You left this event ${e.leaveCount[uid]} times. The host must approve you to join again.</span></div>`:'');
  const st=e.status==='cancelled'?'<span class="spill s-cx">Cancelled</span>':started(e)?'<span class="spill s-up">Ongoing</span>':'<span class="spill s-up">Upcoming</span>';
@@ -1232,6 +1271,7 @@ function vDetail(){
   ${photoList(e).length?`<div class="dph" aria-label="Event photos">${photoList(e).slice(0,3).map((c,i,a)=>{const more=photoList(e).length-3;return `<span role="img" aria-label="Event photo ${i+1}" style="background:${photoBg(c,i)}">${i===2&&more>0?`<b class="pmore">+${more}</b>`:''}</span>`}).join('')}</div>`:''}
   ${e.desc?`<div class="dcard"><div class="dsec">About the Event</div><div style="white-space:pre-wrap;font-size:13.5px">${esc(e.desc)}</div></div>`:''}
   ${reqs}
+  ${wlist}
   <div class="dcard"><div class="dsec">Location &amp; Time <button class="icon-btn" aria-label="Cancel window info" data-act="tip" style="width:26px;height:26px;color:var(--muted)">${ic('info','sm')}</button></div>
    ${S.tip?`<div class="banner b-info" role="tooltip">Host can cancel until ${e.window} hours before start. Players can leave at any time with a reason.</div>`:''}
    <div class="dline"><span class="ib">${ic('cal','sm')}</span><span><b>${fDMY(e.start)}</b><span>${fTime(e.start)} - ${fTime(e.end)}</span></span></div>
@@ -1310,7 +1350,10 @@ function renderSheet(){
   :sheet('Remove Player',`<div>${ps.map(p=>`<div class="prow">${avatar(p)}<span class="nm"><b>${esc(U(p).name)}</b><span>${esc(U(p).city)}</span></span><button class="btn btn-n sm" style="color:var(--bad)" data-act="rmpick" data-arg="${p}">Remove</button></div>`).join('')}</div>`);return}
  if(o.type==='share'){const t=shareText(e);el.innerHTML=sheet('Share Event',`<div class="small muted">WhatsApp message preview</div><div class="msgbox" id="msg">${esc(t)}</div>`,`<button class="btn btn-n" data-act="copy">${ic('copy','sm')} Copy Message</button><button class="btn btn-p" data-act="wa">Share via WhatsApp</button>`)}
  if(o.type==='leave'){const ok=leaveOk(o);el.innerHTML=dialog('Leave Event',`<div class="small">Why are you leaving <b>${esc(e.title)}</b>?</div><div class="tchips">${LEAVE_SUGG.map(s=>`<button class="qchip" aria-pressed="${o.pick===s}" data-act="lpick" data-arg="${s}">${s}</button>`).join('')}</div><textarea id="l-reason" data-sbind="text" maxlength="200" placeholder="Tell the host why you are leaving (at least 5 characters)" aria-label="Leave reason">${esc(o.text)}</textarea><div class="er" id="l-err">${o.tried&&!ok?'Enter at least 5 characters, or tap a reason above.':''}</div>${(e.leaveCount[S.viewer]||0)+1>=LEAVE_LIMIT?`<div class="banner b-warn">${ic('info','sm')}<span>This is leave number ${(e.leaveCount[S.viewer]||0)+1} for this event. To join again, the host must approve you.</span></div>`:''}`,`<button data-act="closesheet">Stay</button><button class="yes" data-act="leaveconfirm">Yes, Leave</button>`)}
- if(o.type==='cancel'){const n=o.text.length;el.innerHTML=dialog('Cancel Event',`<div class="small muted">Are you sure you want to cancel this event? ${e.joined.length-1===0?'Invited players':(e.joined.length-1===1?'The 1 player':`All ${e.joined.length-1} players`)}${e.pending.length?` and ${e.pending.length} pending request${e.pending.length>1?'s':''}`:''} get your reason. This cannot be undone.</div><div class="tchips">${CANCEL_SUGG.map(s=>`<button class="qchip" aria-pressed="${o.text===s}" data-act="cpick" data-arg="${s}">${s}</button>`).join('')}</div><textarea id="c-reason" data-sbind="text" maxlength="200" placeholder="Reason (required)" aria-label="Cancel reason">${esc(o.text)}</textarea><div class="cnt" id="c-cnt">${n}/200</div><div class="er" id="c-err">${o.tried&&!o.text.trim()?'Enter a reason to cancel the event.':''}</div>`,`<button data-act="closesheet">No</button><button class="yes" data-act="cancelconfirm">Yes, Cancel</button>`)}
+ if(o.type==='cancel'){const n=o.text.length;el.innerHTML=dialog('Cancel Event',`<div class="small muted">Are you sure you want to cancel this event? ${e.joined.length-1===0?'Invited players':(e.joined.length-1===1?'The 1 player':`All ${e.joined.length-1} players`)}${e.pending.length?` and ${e.pending.length} pending request${e.pending.length>1?'s':''}`:''}${e.waiting.length?` and ${e.waiting.length} on the waiting list`:''} get your reason. This cannot be undone.</div><div class="tchips">${CANCEL_SUGG.map(s=>`<button class="qchip" aria-pressed="${o.text===s}" data-act="cpick" data-arg="${s}">${s}</button>`).join('')}</div><textarea id="c-reason" data-sbind="text" maxlength="200" placeholder="Reason (required)" aria-label="Cancel reason">${esc(o.text)}</textarea><div class="cnt" id="c-cnt">${n}/200</div><div class="er" id="c-err">${o.tried&&!o.text.trim()?'Enter a reason to cancel the event.':''}</div>`,`<button data-act="closesheet">No</button><button class="yes" data-act="cancelconfirm">Yes, Cancel</button>`)}
+ if(o.type==='cap'){const n=e.limit,m=demand(e);
+  if(o.stage==='ask'){el.innerHTML=dialog('Increase the Capacity?',`<div class="small">Your event has <b>${n} spots</b> and <b>${m} players</b> want to join. Increase the capacity?</div><div class="small muted">${e.waiting.length} player${e.waiting.length>1?'s are':' is'} on the waiting list. If you tap No, they get "This event is full".</div>`,`<button data-act="capno">No</button><button class="ok" data-act="capyes">Yes</button>`);return}
+  el.innerHTML=dialog('New Capacity',`<div class="small muted">${m} players want to join. Set the number of players.</div><div class="capn"><button class="rb" aria-label="Fewer players" data-act="capstep" data-arg="-1" ${o.val<=2?'disabled':''}>−</button><span class="n" aria-live="polite">${o.val}</span><button class="rb" aria-label="More players" data-act="capstep" data-arg="1">+</button><button class="pl" data-act="capstep" data-arg="5">+5</button><button class="pl" data-act="capstep" data-arg="10">+10</button></div><div class="er">${o.err||''}</div>`,`<button data-act="capask">Back</button><button class="ok" data-act="capsave">Save</button>`);return}
  if(o.type==='invite'){el.innerHTML=sheet('Invite Players',peoplePicker(S.inv,'invite'),`<button class="btn btn-n" data-act="closesheet">Close</button><button class="btn btn-p" data-act="invitesend" ${S.inv.people.length?'':'disabled'}>Send</button>`)}
  if(o.type==='mail'){el.innerHTML=sheet('Email',mailBody(S.mails[o.idx]))}
 }
@@ -1323,11 +1366,13 @@ function pickerTarget(ctx){return ctx==='invite'?S.inv:S.draft}
 
 function doJoin(id){
  const e=E(id),uid=S.viewer;
- if(e.invited.includes(uid)){ // invite wins over approval and the 5-leave rule (SWP-4317)
-  if(isFull(e)){toast('Sorry, this event just filled up.');return}
+ if(e.race&&!isFull(e)){const r=e.race;e.race=null;if(!e.joined.includes(r))e.joined.push(r);notify(e.host,`${U(r).name} joined ${e.title}.`,id); // the other request reached the server first
+  if(isFull(e)){toWaiting(e,uid,'Another player took the last spot first. Event full – you are on the waiting list.');return}}
+ if(e.invited.includes(uid)){ // invite wins over approval and the 5-leave rule (SWP-4317); never over the limit (SWP-4340)
+  if(isFull(e)){toWaiting(e,uid);return}
   e.invited=e.invited.filter(x=>x!==uid);e.joined.push(uid);notify(e.host,`${me().name} accepted your invite to ${e.title}.`,id);toast('You joined the event.');return;
  }
- if(isFull(e)){toast('Sorry, this event just filled up.');return}
+ if(isFull(e)){toWaiting(e,uid);return}
  if(e.joinMode==='approval'||(e.leaveCount[uid]||0)>=LEAVE_LIMIT){
   e.pending.push(uid);notify(e.host,`${me().name} asked to join ${e.title}.`,id);toast('Your request was sent to the host.');return;
  }
@@ -1370,7 +1415,7 @@ function saveEdit(){
  const changed=[];if(s!==e.start||en!==e.end)changed.push('date and time');if(e.loc==='onsite'&&(d.venue!==e.venue||d.address!==e.address))changed.push('place');
  Object.assign(e,{desc:d.desc,start:s,end:en,venue:d.venue,address:d.address,noLimit:d.noLimit,limit:d.limit,photos:d.photos.slice()});
  if(changed.length){const w=changed.join(' and ');e.joined.filter(p=>p!==e.host).forEach(p=>notify(p,`${me().name} changed the ${w} of ${e.title}.`,e.id));e.invited.forEach(p=>mail(p,'change',e.id,{what:w}))}
- S.edit=null;back();toast(changed.length?'Changes saved. Players were told.':'Changes saved.');
+ promote(e);S.edit=null;back();toast(changed.length?'Changes saved. Players were told.':'Changes saved.');
 }
 
 document.addEventListener('click',ev=>{
@@ -1384,7 +1429,7 @@ document.addEventListener('click',ev=>{
   case 'back':back();break;
   case 'home':home();break;
   case 'noop':break;
-  case 'open':if(ev.target.closest('[data-act="join"],[data-act="share"]')&&ev.target.closest('[data-act]')!==el)return;S.sheet=null;S.tip=false;go('detail',arg);break;
+  case 'open':if(ev.target.closest('[data-act="join"],[data-act="share"]')&&ev.target.closest('[data-act]')!==el)return;S.sheet=null;S.tip=false;capCheck(arg);go('detail',arg);break;
   case 'booking':toast('Club booking details are not part of this prototype.');break;
   case 'bookings':S.bookTab='events';S.stack=[];S.screen='bookings';render(true);break;
   case 'btab':S.bookTab=arg;render();break;
@@ -1393,7 +1438,7 @@ document.addEventListener('click',ev=>{
   case 'fab':S.sheet=S.sheet&&S.sheet.type==='fab'?null:{type:'fab'};render();break;
   case 'create':S.sheet=null;S.draft=newDraft();go('create');break;
   case 'ui':S.ui=arg;document.querySelectorAll('#uiSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.arg===arg));if(S.screen!=='home')home();else render();break;
-  case 'clock':S.now+=Number(arg)*H;render();toast(`Clock moved to ${fDate(S.now)}, ${fTime(S.now)}.`);break;
+  case 'clock':S.now+=Number(arg)*H;S.events.forEach(e=>{if(started(e)&&e.waiting.length){e.waiting.splice(0).forEach(u=>notify(u,`The event started and was full: ${e.title}.`,e.id))}});render();toast(`Clock moved to ${fDate(S.now)}, ${fTime(S.now)}.`);break;
   case 'reset':S=seed();render(true);toast('Sample data reset.');break;
   case 'scenario':runScenario(Number(arg));break;
   // wizard
@@ -1418,8 +1463,17 @@ document.addEventListener('click',ev=>{
   case 'prm':{const t=pickerTarget(ctx);t.people.splice(Number(arg),1);t.err.people='';ctx==='invite'?renderSheet():render();break}
   // detail
   case 'join':doJoin(arg);render();break;
+  case 'cancelwait':{const e=E(arg);e.waiting=e.waiting.filter(x=>x!==S.viewer);render();toast('You left the waiting list.');break} // not counted as a leave
+  case 'capopen':S.sheet={type:'cap',eventId:arg,stage:'ask'};renderSheet();break;
+  case 'capask':S.sheet.stage='ask';renderSheet();break;
+  case 'capyes':{const e=E(S.sheet.eventId);Object.assign(S.sheet,{stage:'set',val:demand(e),err:''});renderSheet();break}
+  case 'capstep':{const e=E(S.sheet.eventId),nx=Math.max(2,S.sheet.val+Number(arg));if(nx<e.joined.length){S.sheet.err=`You already have ${e.joined.length} players joined.`}else{S.sheet.val=nx;S.sheet.err=''}renderSheet();break}
+  case 'capsave':{const o=S.sheet,e=E(o.eventId);if(o.val<e.joined.length){o.err=`You already have ${e.joined.length} players joined.`;renderSheet();break}
+   e.limit=o.val;const n=promote(e);S.sheet=null;render();toast(`Capacity set to ${e.limit}. ${n?`${n} waiting player${n>1?'s':''} ${e.joinMode==='approval'?'moved to your requests':'joined'}.`:'Players were told.'}`);break}
+  case 'capno':{const o=S.sheet,e=E(o.eventId),w=e.waiting.splice(0);w.forEach(u=>{e.fullRemoved.push(u);notify(u,`This event is full: ${e.title}. Your request was removed. You can join if a spot opens.`,e.id)});
+   S.sheet=null;render();toast(`Capacity kept at ${e.limit}. ${w.length} waiting player${w.length>1?'s were':' was'} told.`);break}
   case 'cancelreq':{const e=E(arg);e.pending=e.pending.filter(x=>x!==S.viewer);render();toast('Your request was cancelled.');break}
-  case 'approve':{const e=E(S.arg);if(isFull(e)){toast('The event is full.');break}e.pending=e.pending.filter(x=>x!==arg);e.joined.push(arg);notify(arg,`${me().name} accepted you for ${e.title}.`,e.id);render();toast(`${U(arg).name} joined.`);break}
+  case 'approve':{const e=E(S.arg);if(isFull(e)){toast('The event is full. Increase the capacity to approve more players.');break}e.pending=e.pending.filter(x=>x!==arg);e.joined.push(arg);notify(arg,`${me().name} accepted you for ${e.title}.`,e.id);render();toast(`${U(arg).name} joined.`);break}
   case 'reject':{const e=E(S.arg);e.pending=e.pending.filter(x=>x!==arg);e.rejected.push(arg);notify(arg,`${me().name} did not accept your request for ${e.title}.`,e.id);render();toast('Request rejected.');break}
   case 'menu':S.menu=!S.menu;render();break;
   case 'tip':S.tip=!S.tip;render();break;
@@ -1433,13 +1487,13 @@ document.addEventListener('click',ev=>{
    e.joined=e.joined.filter(x=>x!==S.viewer);e.leaveCount[S.viewer]=(e.leaveCount[S.viewer]||0)+1;
    e.leaveReasons.unshift({uid:S.viewer,reason,at:S.now});
    if(e.askLeaveReason)notify(e.host,`${me().name} left ${e.title}. Reason: ${reason}`,e.id);
-   S.sheet=null;render();toast('You left the event.');break}
+   promote(e);S.sheet=null;render();toast('You left the event.');break}
   case 'cancelsheet':S.sheet={type:'cancel',eventId:S.arg,text:'',tried:false};renderSheet();break;
   case 'cpick':S.sheet.text=arg;renderSheet();break;
   case 'cancelconfirm':{const o=S.sheet,e=E(o.eventId);if(!o.text.trim()){o.tried=true;renderSheet();break}
    if(insideWindow(e)){S.sheet=null;render();toast('Cancel closed for this event.');break}
    e.status='cancelled';e.cancelReason=o.text.trim();
-   [...e.joined.filter(p=>p!==e.host),...e.pending].forEach(p=>{notify(p,`${me().name} cancelled ${e.title}. Reason: ${e.cancelReason}`,e.id);mail(p,'cancel',e.id)});
+   [...e.joined.filter(p=>p!==e.host),...e.pending,...e.waiting].forEach(p=>{notify(p,`${me().name} cancelled ${e.title}. Reason: ${e.cancelReason}`,e.id);mail(p,'cancel',e.id)});
    e.invited.forEach(p=>mail(p,'cancel',e.id));
    S.sheet=null;render();toast('Event cancelled. Players were told.');break}
   case 'invitesheet':S.menu=false;S.inv={eventId:S.arg,people:[],search:'',email:'',err:{}};S.sheet={type:'invite'};render();break;
@@ -1454,7 +1508,7 @@ document.addEventListener('click',ev=>{
   case 'ermphoto':S.edit.photos.splice(Number(arg),1);render();break;
   case 'rmsheet':S.sheet={type:'rm',eventId:S.arg};renderSheet();break;
   case 'rmpick':S.sheet.who=arg;renderSheet();break;
-  case 'rmconfirm':{const e=E(S.sheet.eventId),w=S.sheet.who;e.joined=e.joined.filter(x=>x!==w);notify(w,`${me().name} removed you from ${e.title}.`,e.id);S.sheet=null;render();toast(`${U(w).name} was removed.`);break}
+  case 'rmconfirm':{const e=E(S.sheet.eventId),w=S.sheet.who;e.joined=e.joined.filter(x=>x!==w);notify(w,`${me().name} removed you from ${e.title}.`,e.id);const nx=e.waiting[0];const n=promote(e);S.sheet=null;render();toast(`${U(w).name} was removed.${n&&e.joinMode!=='approval'?` ${U(nx).name} from the waiting list took the spot.`:''}`);break}
   case 'etoggle':S.edit.noLimit=!S.edit.noLimit;render();break;
   case 'elim':{const e=E(S.edit.id),nx=Math.max(2,S.edit.limit+Number(arg));if(nx<e.joined.length){S.edit.errs.limit=`${e.joined.length} players have joined. The limit cannot be lower than ${e.joined.length}.`}else{S.edit.limit=nx;S.edit.errs.limit=''}render();break}
   case 'editsave':saveEdit();break;
@@ -1518,6 +1572,10 @@ const SCEN=[
  {t:'Leave with a reason, then rejoin after 5 leaves',d:'As Tom (4 leaves already): leave Cricket Wednesday, then try to join again.',run:()=>{S.viewer='tom';home();go('detail','e6')}},
  {t:'Request to join, then approve as host',d:'As Sara: request Sunday Cricket Nets. Then switch to Tom and approve.',run:()=>{S.viewer='sara';home();go('detail','e2')}},
  {t:'Full event: player and share',d:'Tennis Doubles Utrecht is full. Daan sees "Event Full". Share shows the full-event message.',run:()=>{S.viewer='daan';home();go('detail','e4');S.sheet={type:'share',eventId:'e4'};renderSheet()}},
+ {t:'Host: capacity popup',d:'As Daan: Hockey Thursday Night has 10 spots and 13 players want to join.',run:()=>{S=seed();S.viewer='daan';home();capCheck('e9');go('detail','e9')}},
+ {t:'Player on the waiting list',d:'As Emma: number 1 on the Hockey waiting list. Cancel the request or wait.',run:()=>{S=seed();S.viewer='emma';home();go('detail','e9')}},
+ {t:'Two players take the last spot',d:'As Daan: Padel Friday Night has 1 spot. Lisa taps Join at the same moment and gets it first.',run:()=>{S=seed();const e=E('e1');e.joined.push('emma');e.race='lisa';S.viewer='daan';home();go('detail','e1')}},
+ {t:'Invited player on a full event',d:'As Daan: Emma invited you to the full Tennis event. Join puts you on the waiting list.',run:()=>{S=seed();E('e4').invited.push('daan');S.viewer='daan';home();go('detail','e4')}},
  {t:'Cancel an event with a reason',d:'Move the clock is not needed: Padel Friday Night as Sara (host).',run:()=>{S.viewer='sara';home();go('detail','e1')}},
 ];
 function renderSide(){
@@ -1567,5 +1625,7 @@ function render(scrollTop){
  renderSheet();renderSide();
 }
 document.getElementById('viewer').innerHTML=['daan','sara','tom','lisa','emma'].map(id=>`<option value="${id}">${S.users[id].name}</option>`).join('');
+document.getElementById('scenSel').innerHTML='<option value="">Choose a flow…</option>'+SCEN.map((s,i)=>`<option value="${i}">${esc(s.t)}</option>`).join('');
+document.getElementById('scenSel').addEventListener('change',ev=>{const v=ev.target.value;if(v==='')return;runScenario(Number(v));toast(SCEN[v].d);ev.target.value=''});
 render(true);
 </script>
